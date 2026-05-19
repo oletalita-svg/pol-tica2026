@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comunicação Política 2026 — Estratégia que Vence</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --gold: #e8690a;
+    --gold-light: #ff7b1a;
+    --gold-pale: rgba(232,105,10,0.12);
+    --red: #c0392b;
+    --white: #f0ede8;
+    --muted: #8a8690;
+    --border: rgba(232,105,10,0.2);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    position: relative;
+    overflow: hidden;
+    padding: 0 clamp(24px, 6vw, 100px);
+  }
+
+  .hero::before {
+    content: '2026';
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(180px, 28vw, 380px);
+    color: rgba(232,105,10,0.05);
+    right: -2vw;
+    top: 50%;
+    transform: translateY(-50%);
+    letter-spacing: -4px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-gradient {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,105,10,0.12) 0%, transparent 70%);
+    top: -200px;
+    left: -200px;
+    pointer-events: none;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 10;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: var(--gold);
+  }
+
+  .nav-tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 0 60px;
+    max-width: 860px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6.5vw, 92px);
+    font-weight: 900;
+    line-height: 1.0;
+    margin-bottom: 32px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: clamp(15px, 1.8vw, 18px);
+    color: var(--muted);
+    max-width: 580px;
+    line-height: 1.75;
+    margin-bottom: 48px;
+  }
+
+  .cta-group {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--bg);
+    padding: 16px 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(232,105,10,0.35);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 16px 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: clamp(32px, 5vw, 72px);
+    padding: 32px 0;
+    border-top: 1px solid var(--border);
+    position: relative;
+    z-index: 10;
+    flex-wrap: wrap;
+  }
+
+  .stat-item strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-item span {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+    display: block;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: clamp(60px, 10vw, 120px) clamp(24px, 6vw, 100px); }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4.5vw, 60px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+
+  h2 em { font-style: italic; color: var(--gold); }
+
+  /* ── CENÁRIO ── */
+  .cenario {
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cenario::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.04));
+    pointer-events: none;
+  }
+
+  .cenario-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 100px);
+    align-items: start;
+    max-width: 1200px;
+  }
+
+  @media (max-width: 768px) {
+    .cenario-grid { grid-template-columns: 1fr; }
+  }
+
+  .voter-list {
+    list-style: none;
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .voter-list li {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: clamp(15px, 2vw, 20px);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .voter-list li:nth-child(1) { animation-delay: 0.1s; }
+  .voter-list li:nth-child(2) { animation-delay: 0.2s; }
+  .voter-list li:nth-child(3) { animation-delay: 0.3s; }
+  .voter-list li:nth-child(4) { animation-delay: 0.4s; }
+  .voter-list li:nth-child(5) { animation-delay: 0.5s; }
+
+  .voter-list li::before {
+    content: '→';
+    color: var(--gold);
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .cenario-right p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .highlight-box {
+    border-left: 3px solid var(--gold);
+    padding: 20px 24px;
+    background: var(--gold-pale);
+    margin-top: 28px;
+  }
+
+  .highlight-box p {
+    color: var(--white) !important;
+    font-size: 15px !important;
+    margin: 0 !important;
+  }
+
+  /* ── DESAFIOS ── */
+  .desafios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  @media (max-width: 900px) {
+    .desafios-grid { grid-template-columns: 1fr; }
+  }
+
+  .desafio-card {
+    background: var(--surface);
+    padding: clamp(32px, 4vw, 52px);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s ease;
+  }
+
+  .desafio-card:hover { transform: translateY(-4px); }
+
+  .desafio-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+  }
+
+  .desafio-card:hover::before { transform: scaleX(1); }
+
+  .card-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: rgba(201,168,76,0.1);
+    line-height: 1;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .desafio-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 2.2vw, 26px);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .desafio-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  /* ── PESQUISAS / DADOS ── */
+  .dados {
+    background: var(--surface);
+    position: relative;
+  }
+
+  .dados-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+    max-width: 1000px;
+  }
+
+  @media (max-width: 700px) {
+    .dados-grid { grid-template-columns: 1fr; }
+  }
+
+  .dado-card {
+    border: 1px solid var(--border);
+    padding: 36px;
+    position: relative;
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+
+  .dado-card:hover {
+    border-color: var(--gold);
+    background: var(--gold-pale);
+  }
+
+  .dado-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .dado-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--gold);
+  }
+
+  .dado-card p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+  .dado-highlight {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  /* ── O QUE PRECISA TER ── */
+  .pilares-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  @media (max-width: 700px) {
+    .pilares-grid { grid-template-columns: 1fr; }
+  }
+
+  .pilar {
+    background: var(--surface);
+    padding: clamp(28px, 4vw, 48px);
+    border-top: 1px solid var(--border);
+    transition: background 0.3s ease;
+  }
+
+  .pilar:hover { background: #16161f; }
+
+  .pilar-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .pilar p { color: var(--muted); font-size: 14px; line-height: 1.75; }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .tag {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    color: var(--muted);
+    transition: all 0.2s ease;
+  }
+
+  .tag:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── OPORTUNIDADE ── */
+  .oportunidade {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    background: linear-gradient(135deg, #0d0d14 0%, #111118 50%, #0d0d14 100%);
+  }
+
+  .oportunidade::before {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .oportunidade-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .oportunidade h2 { font-size: clamp(36px, 5vw, 72px); }
+
+  .vantagens {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 52px;
+  }
+
+  .vantagem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    max-width: 160px;
+    text-align: center;
+  }
+
+  .vantagem-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 20px rgba(232,105,10,0.6);
+  }
+
+  .vantagem span {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+  }
+
+  /* ── CTA FINAL ── */
+  .cta-final {
+    background: var(--gold);
+    padding: clamp(60px, 10vw, 120px) clamp(24px, 6vw, 100px);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: center;
+  }
+
+  @media (max-width: 700px) {
+    .cta-final { grid-template-columns: 1fr; text-align: center; }
+  }
+
+  .cta-final h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 900;
+    color: var(--bg);
+    margin: 0;
+  }
+
+  .cta-final h2 em { font-style: italic; }
+
+  .btn-dark {
+    background: var(--bg);
+    color: var(--gold);
+    padding: 18px 48px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+  }
+
+  .btn-dark:hover {
+    background: #1a1a24;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 32px clamp(24px, 6vw, 100px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  footer .logo { font-size: 18px; }
+  footer p { font-size: 12px; color: var(--muted); letter-spacing: 1px; }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+    background: var(--surface);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 30s linear infinite;
+    white-space: nowrap;
+  }
+
+  .marquee-track span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    letter-spacing: 4px;
+    color: var(--muted);
+    padding: 0 40px;
+    border-right: 1px solid var(--border);
+  }
+
+  .marquee-track span.gold { color: var(--gold); }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-gradient"></div>
+
+  <nav>
+    <div class="logo"><img src="data:image/png;base64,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" alt="Olé Propaganda" style="height:52px;width:auto;display:block;"></div>
+    <div class="nav-tag">Diagnóstico · Eleições 2026</div>
+  </nav>
+
+  <div class="hero-content">
+    <div class="eyebrow">Comunicação Política Estratégica</div>
+    <h1>A eleição de 2026<br>será <em>digital,</em><br><em>emocional</em> e decidida<br>nas redes.</h1>
+    <p class="hero-sub">O eleitor não escolhe apenas propostas. Ele escolhe identificação, confiança e presença constante. Sua campanha precisa de uma estratégia que conecte.</p>
+    <div class="cta-group">
+      <a href="https://wa.me/5542915123606?text=Quero%20saber%20mais%20sobre%20a%20estratégia%20política%202026" target="_blank" class="btn-primary">📲 Falar no WhatsApp</a>
+      <a href="https://wa.me/5542915123606?text=Quero%20saber%20mais%20sobre%20minha%20vantagem%20para%202026" target="_blank" class="btn-secondary">💬 Saiba Mais</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <strong>26%+</strong>
+      <span>usam redes sociais como<br>principal fonte política</span>
+    </div>
+    <div class="stat-item">
+      <strong>70%</strong>
+      <span>já receberam<br>fake news</span>
+    </div>
+    <div class="stat-item">
+      <strong>Instagram</strong>
+      <span>principal rede para<br>candidatos no Brasil</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="gold">Conexão</span><span>Identificação</span><span class="gold">Confiança</span><span>Presença</span><span class="gold">Relevância</span><span>Autoridade</span><span class="gold">Engajamento</span><span>Narrativa</span><span class="gold">Humanização</span><span>Alcance</span>
+    <span class="gold">Conexão</span><span>Identificação</span><span class="gold">Confiança</span><span>Presença</span><span class="gold">Relevância</span><span>Autoridade</span><span class="gold">Engajamento</span><span>Narrativa</span><span class="gold">Humanização</span><span>Alcance</span>
+  </div>
+</div>
+
+<!-- ═══ CENÁRIO ATUAL ═══ -->
+<section class="cenario" id="diagnostico">
+  <div class="cenario-grid">
+    <div class="cenario-left reveal">
+      <div class="section-label">O Cenário Atual</div>
+      <h2>A política <em>mudou.</em></h2>
+      <p style="color: var(--muted); font-size: 15px; margin-bottom: 8px;">O eleitor atual busca muito mais do que propostas.</p>
+      <ul class="voter-list">
+        <li>Quer proximidade</li>
+        <li>Busca autenticidade</li>
+        <li>Consome conteúdo rápido</li>
+        <li>Decide percepção antes das propostas</li>
+        <li>Conecta-se com pessoas, não partidos</li>
+      </ul>
+    </div>
+    <div class="cenario-right reveal">
+      <p>As redes sociais deixaram de ser apenas um canal de divulgação e passaram a ser o <strong style="color: var(--white);">principal espaço de construção de imagem pública.</strong></p>
+      <p>O Instagram ultrapassou o Facebook como principal rede utilizada por candidatos nas eleições brasileiras.</p>
+      <p>Vídeos curtos, humanizados e espontâneos tiveram maior capacidade de alcance e engajamento nas eleições de 2024.</p>
+      <div class="highlight-box">
+        <p>Um candidato sem posicionamento digital consistente <strong>praticamente deixa de existir</strong> para parte do eleitorado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 3 DESAFIOS ═══ -->
+<section>
+  <div class="reveal" style="max-width: 600px;">
+    <div class="section-label">Os Grandes Obstáculos</div>
+    <h2>O maior desafio de uma <em>primeira campanha</em></h2>
+  </div>
+  <div class="desafios-grid reveal">
+    <div class="desafio-card">
+      <span class="card-num">01</span>
+      <h3>Falta de Reconhecimento</h3>
+      <p>O eleitor dificilmente vota em quem não conhece. Tornar seu nome familiar é o primeiro passo indispensável.</p>
+    </div>
+    <div class="desafio-card">
+      <span class="card-num">02</span>
+      <h3>Falta de Conexão Emocional</h3>
+      <p>Pessoas votam em quem gera identificação e confiança. Mais do que propostas, o eleitor quer sentir identificação.</p>
+    </div>
+    <div class="desafio-card">
+      <span class="card-num">03</span>
+      <h3>Falta de Narrativa</h3>
+      <p>Não basta aparecer. É preciso construir uma história forte, coerente e memorável que atravesse toda a campanha.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DADOS DE PESQUISA ═══ -->
+<section class="dados">
+  <div class="reveal" style="max-width: 600px;">
+    <div class="section-label">O Que as Pesquisas Mostram</div>
+    <h2>Dados que <em>orientam</em><br>a estratégia</h2>
+  </div>
+  <div class="dados-grid reveal">
+    <div class="dado-card">
+      <span class="dado-highlight">26%+</span>
+      <h4>Redes como fonte política</h4>
+      <p>Mais de 26% dos brasileiros já utilizam as redes sociais como principal fonte de informação política, ficando atrás apenas da televisão.</p>
+    </div>
+    <div class="dado-card">
+      <span class="dado-icon">📱</span>
+      <h4>Vídeos curtos dominam</h4>
+      <p>Conteúdos rápidos, humanizados e espontâneos tiveram maior capacidade de alcance e engajamento nas eleições de 2024.</p>
+    </div>
+    <div class="dado-card">
+      <span class="dado-icon">👁</span>
+      <h4>Imagem supera discurso</h4>
+      <p>Conteúdos positivos, próximos da realidade e emocionalmente humanos geram maior conexão com o público do que longos discursos.</p>
+    </div>
+    <div class="dado-card">
+      <span class="dado-highlight">70%</span>
+      <h4>A confiança virou ativo</h4>
+      <p>Mais de 70% dos usuários já receberam fake news, aumentando a importância de uma comunicação clara, transparente e constante.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 4 PILARES ═══ -->
+<section>
+  <div class="reveal" style="max-width: 600px;">
+    <div class="section-label">Comunicação Forte em 2026</div>
+    <h2>O que sua campanha<br>precisa <em>ter</em></h2>
+  </div>
+  <div class="pilares-grid reveal">
+    <div class="pilar">
+      <div class="pilar-title">Posicionamento Claro</div>
+      <p>O eleitor precisa entender rapidamente quem é a candidata, o que ela defende e por que merece confiança.</p>
+      <div class="tag-list">
+        <span class="tag">Identidade</span>
+        <span class="tag">Valores</span>
+        <span class="tag">Propósito</span>
+      </div>
+    </div>
+    <div class="pilar">
+      <div class="pilar-title">Presença Digital Estratégica</div>
+      <p>Planejamento, frequência, narrativa, gestão de imagem e direcionamento de público. Não basta postar.</p>
+      <div class="tag-list">
+        <span class="tag">Planejamento</span>
+        <span class="tag">Frequência</span>
+        <span class="tag">Alcance</span>
+      </div>
+    </div>
+    <div class="pilar">
+      <div class="pilar-title">Construção de Autoridade</div>
+      <p>Construída diariamente através de conteúdo, aparições, relevância, participação pública e provas sociais.</p>
+      <div class="tag-list">
+        <span class="tag">Conteúdo</span>
+        <span class="tag">Provas Sociais</span>
+        <span class="tag">Comunidade</span>
+      </div>
+    </div>
+    <div class="pilar">
+      <div class="pilar-title">Humanização</div>
+      <p>Bastidores, rotina, conversas reais, projetos sociais, histórias pessoais e posicionamentos autênticos.</p>
+      <div class="tag-list">
+        <span class="tag">Bastidores</span>
+        <span class="tag">Rotina</span>
+        <span class="tag">Autenticidade</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ OPORTUNIDADE ═══ -->
+<section class="oportunidade" id="oportunidade">
+  <div class="oportunidade-content reveal">
+    <div class="section-label">Oportunidade Estratégica</div>
+    <h2>Uma candidatura nova tem uma <em>vantagem poderosa:</em> construir sua imagem da forma certa desde o início.</h2>
+    <div class="vantagens">
+      <div class="vantagem">
+        <div class="vantagem-dot"></div>
+        <span>Sem desgaste acumulado</span>
+      </div>
+      <div class="vantagem">
+        <div class="vantagem-dot"></div>
+        <span>Sem rejeição consolidada</span>
+      </div>
+      <div class="vantagem">
+        <div class="vantagem-dot"></div>
+        <span>Marca política do zero</span>
+      </div>
+      <div class="vantagem">
+        <div class="vantagem-dot"></div>
+        <span>Posicionamento moderno</span>
+      </div>
+      <div class="vantagem">
+        <div class="vantagem-dot"></div>
+        <span>Conexão genuína</span>
+      </div>
+      <div class="vantagem">
+        <div class="vantagem-dot"></div>
+        <span>Presença consistente</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA FINAL ═══ -->
+<div class="cta-final">
+  <h2>Em 2026, vence quem gerar<br><em>conexão, confiança e presença.</em></h2>
+  <a href="https://wa.me/5542915123606?text=Quero%20minha%20estratégia%20política%202026" target="_blank" class="btn-dark">📲 Quero Minha Estratégia</a>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="logo"><img src="data:image/png;base64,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" alt="Olé Propaganda" style="height:52px;width:auto;display:block;"></div>
+  <p>Diagnóstico Estratégico · Eleições 2026</p>
+  <p style="font-size: 11px; color: #444;">Comunicação é parte da campanha.</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth anchor scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
